@@ -30,10 +30,9 @@ image: images/avatar.jpg
 
 # Scott J Roberts
 
-<!-- TODO(#7): Verify bio is current (USU / Taurus.blue roles). -->
 
+- Principal Security Researcher<br>@ [Ent](https://ent.ai)
 - Instructor of Cyber Security<br>@ [Utah State University](https://www.usu.edu)
-- Founder @ [Taurus.blue](https://taurus.blue)
 - Author of Intelligence Driven Incident Response with Rebekah Brown
 - _Former_ SANS 578 Instructor
 
@@ -392,10 +391,10 @@ image: images/avatar.jpg
 
 # Contact
 
-<!-- TODO(#7): Verify contact links/affiliations are current. -->
+<!-- TODO(#7): Confirm ent.ai is the public site to list. -->
 
 - [sroberts.io](https://sroberts.io)
-- [taurus.blue](https://taurus.blue) & [usu.edu](https://www.usu.edu)
+- [ent.ai](https://ent.ai) & [usu.edu](https://www.usu.edu)
 - [linkedin.com/in/scottroberts](https://www.linkedin.com/in/scottroberts/)
 - [github.com/sroberts/talk-llm-sats-ftw-code](https://github.com/sroberts/talk-llm-sats-ftw-code)
 
