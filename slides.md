@@ -12,7 +12,7 @@ layout: intro
 
 <!-- TODO(#7): Event line below says "SANS Emerging Threat Summit 2025" — update for the next venue (or make it a placeholder). -->
 <!-- TODO(#5): Talk content is from May 2025. Refresh the AI material for 2026 (reasoning models, agents/tool use, MCP, multi-agent critique). -->
-<!-- TODO(#10): Repo cleanup — remove the committed 14MB `typescript` terminal recording and `.DS_Store` (also scrub from git history, repo is public — already in .gitignore); delete template leftovers (_example.md, pages/imported-slides.md, components/Counter.vue, snippets/, unused images/onedoes_sats.jpg); replace boilerplate README; fill or delete empty LICENSE.MD / CONTRIBUTING.md; pick Netlify OR Vercel; upgrade Slidev 51. -->
+<!-- TODO(#10): Repo cleanup — `typescript` (14MB terminal recording) and `.DS_Store` are untracked but still in git history — scrub with a history rewrite + force-push if needed (repo is public); decide on unused images/onedoes_sats.jpg; replace boilerplate README; fill or delete empty LICENSE.MD / CONTRIBUTING.md; pick Netlify OR Vercel; upgrade Slidev 51. -->
 <!-- TODO(misc): Most slides have no speaker notes — add them. -->
 
 Augmenting Analyst Decision Making with AI driven Structured Analytic Techniques
@@ -25,13 +25,12 @@ Augmenting Analyst Decision Making with AI driven Structured Analytic Techniques
 
 ---
 layout: image-right
-image: https://avatars.githubusercontent.com/u/44774?v=4
+image: images/avatar.jpg
 ---
 
 # Scott J Roberts
 
 <!-- TODO(#7): Verify bio is current (USU / Taurus.blue roles). -->
-<!-- TODO(#10): Avatar image is hotlinked from GitHub — download into images/ so the deck works offline. -->
 
 - Instructor of Cyber Security<br>@ [Utah State University](https://www.usu.edu)
 - Founder @ [Taurus.blue](https://taurus.blue)
@@ -384,17 +383,16 @@ layout: image
 image: https://i.kym-cdn.com/entries/icons/original/000/053/522/vibe_vibe.jpg
 ---
 
-<!-- TODO(#10): Hotlinked meme image — download into images/ so the deck works offline. -->
+<!-- TODO(#10): Hotlinked meme image (knowyourmeme) needs internet at the venue — not copied locally for copyright reasons; swap for an image you own if offline matters. -->
 
 ---
 layout: image-right
-image: https://avatars.githubusercontent.com/u/44774?v=4
+image: images/avatar.jpg
 ---
 
 # Contact
 
 <!-- TODO(#7): Verify contact links/affiliations are current. -->
-<!-- TODO(#10): Hotlinked GitHub avatar — use a local copy. -->
 
 - [sroberts.io](https://sroberts.io)
 - [taurus.blue](https://taurus.blue) & [usu.edu](https://www.usu.edu)
