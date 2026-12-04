@@ -10,16 +10,15 @@ layout: intro
 
 # Agents as Analysts
 
-<!-- TODO(#7): Event line below says "SANS Emerging Threat Summit 2025" — update for the next venue (or make it a placeholder). -->
-<!-- TODO(#5): Talk content is from May 2025. Refresh the AI material for 2026 (reasoning models, agents/tool use, MCP, multi-agent critique). -->
+<!-- TODO(#5): Talk content is from May 2025. Framing is now a rerun of the 2025 experiments with updated code on Claude Opus 5.5; refresh the rest of the AI material to match. -->
 <!-- TODO(#10): Repo cleanup — `typescript` (14MB terminal recording) and `.DS_Store` are untracked but still in git history — scrub with a history rewrite + force-push if needed (repo is public); decide on unused images/onedoes_sats.jpg; replace boilerplate README; fill or delete empty LICENSE.MD / CONTRIBUTING.md; pick Netlify OR Vercel; upgrade Slidev 51. -->
 <!-- TODO(misc): Most slides have no speaker notes — add them. -->
 
-Augmenting Analyst Decision Making with AI driven Structured Analytic Techniques
+Rerunning 2025's Structured Analytic Technique experiments with updated code and Claude Opus 5.5
 
 <div class="absolute bottom-10">
   <span class="font-600">
-    Scott J Roberts - SANS Emerging Threat Summit 2025
+    Scott J Roberts - Apart Research Hackathon, December 4, 2026
   </span>
 </div>
 
@@ -81,7 +80,7 @@ layout: section
 # Experiments
 
 <!-- TODO(#6): Add a methodology slide after this section header: model + version, prompt structure per SAT, what the human reviewed, how output quality was judged. -->
-<!-- TODO(#5): Add a "what I used then vs. now" slide; ideally re-run all three experiments on a current model. -->
+<!-- TODO(#5): Add a "2025 run vs. 2026 rerun" slide: GPT-4/GPT-4o vs. Claude Opus 5.5, what changed in the code, same inputs. -->
 
 
 ---
@@ -316,7 +315,7 @@ layout: fact
 
 ## Well it depends...
 
-<!-- TODO(#1): This is the slide the talk builds to and it's empty. Add a per-SAT scorecard: useful? time vs. doing it by hand? what went wrong? would a human have done better? -->
+<!-- TODO(#1): This is the slide the talk builds to and it's empty. Add a per-SAT scorecard comparing the 2025 run (GPT-4o: what broke) with the 2026 Opus 5.5 rerun (what changed). -->
 <!-- TODO(#2/#3/#4): Pull the ACH hallucinations, KAC claim/assumption confusion, and shallow Starbursting questions into the limitations here. -->
 
 ---
