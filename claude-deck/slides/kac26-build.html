@@ -1,0 +1,12 @@
+<section id="kac26-build">
+<p class="kicker">SAT 03 · KEY ASSUMPTIONS CHECK · 2026 REBUILD</p>
+<h2>Two passes instead of one</h2>
+<table class="grid" style="font-size:26px">
+<tr><th style="width:18%"></th><th style="width:36%">2025 · Streamlit + GPT-4</th><th>2026 · Claude Artifact + Opus 5.5</th></tr>
+<tr><td>Input</td><td>PDF, text split into chunks</td><td>PDF read in the browser; ~14,000-character chunks with overlap</td></tr>
+<tr><td>Approach</td><td>Zero-shot extraction from each chunk</td><td>Pass 1 finds candidates per chunk; pass 2 merges them and rates each against the whole report</td></tr>
+<tr><td>Output</td><td>A list of “assumptions”</td><td>A register: rating, quote from the text, why, and what changes if it is wrong</td></tr>
+<tr><td>Test case</td><td>Strider, <i>Inside the Shadow Network</i></td><td>The same</td></tr>
+</table>
+<aside>Pass 2 re-reads the whole report, so support found in a different section still counts. The analyst can override any rating, add a note, and export Markdown or CSV.</aside>
+</section>

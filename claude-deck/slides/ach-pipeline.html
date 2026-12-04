@@ -1,0 +1,15 @@
+<section id="ach-pipeline">
+<p class="kicker">SAT 02 · ACH</p>
+<h2>A three-stage pipeline</h2>
+<div style="display:flex;align-items:stretch;gap:0">
+<div class="card rise" style="--i:0;flex:1"><p class="tag">INPUT</p><h3>A complex question</h3><p class="body">“Who was behind the XZ backdoor?”</p></div>
+<x-connector head="end" style="width:64px;align-self:center;color:#07361C;border-width:3px"></x-connector>
+<div class="card rise" style="--i:1;flex:1"><p class="tag">STAGE 1</p><h3>Generate hypotheses</h3><p class="body">One API call returns a set of alternatives</p></div>
+<x-connector head="end" style="width:64px;align-self:center;color:#07361C;border-width:3px"></x-connector>
+<div class="card rise" style="--i:2;flex:1"><p class="tag">STAGE 2</p><h3>Generate evidence</h3><p class="body">One call per hypothesis</p></div>
+<x-connector head="end" style="width:64px;align-self:center;color:#07361C;border-width:3px"></x-connector>
+<div class="card rise" style="--i:3;flex:1"><p class="tag">STAGE 3</p><h3>Score the matrix</h3><p class="body">Every piece of evidence against every hypothesis</p></div>
+</div>
+<p class="small" style="margin-top:40px">Output: a CSV matrix for human review.</p>
+<aside>Stage 3 is the core of ACH: scoring every piece of evidence against every hypothesis to find what is diagnostic.</aside>
+</section>

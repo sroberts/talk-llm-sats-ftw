@@ -1,0 +1,195 @@
+:root {
+  --paper: #F8F6F2;
+  --paper-deep: #EDE8E1;
+  --sand: #E1DBD2;
+  --stone: #C1BAAF;
+  --slate: #312E27;
+  --ink: #181512;
+  --white: #FEFEFE;
+  --brand-dark: #07361C;
+  --brand-medium: #67CF91;
+  --brand-light: #BAFFD5;
+  --rust: #B5481E;
+  --gold: #B58A2B;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+body { font-family: var(--font-sans); }
+
+section {
+  box-sizing: border-box;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  --text-primary: #181512;
+  --text-secondary: #312E27;
+  --text-accent: #07361C;
+  --rule: #C1BAAF;
+  color: var(--text-primary);
+}
+section.ink {
+  background: var(--ink);
+  --text-primary: #F8F6F2;
+  --text-secondary: #C1BAAF;
+  --text-accent: #BAFFD5;
+  --rule: #312E27;
+}
+section.forest {
+  background: var(--brand-dark);
+  --text-primary: #F8F6F2;
+  --text-secondary: #BAFFD5;
+  --text-accent: #BAFFD5;
+  --rule: #67CF91;
+}
+section.center { justify-content: center; }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: var(--text-accent);
+  margin: 0 0 24px;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 120px;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0;
+}
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 48px;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0;
+}
+p {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 0;
+}
+.lead { color: var(--text-secondary); max-width: 1320px; margin-top: 40px; }
+.small { font-size: 24px; line-height: 1.45; color: var(--text-secondary); }
+.mono { font-family: var(--font-mono); }
+
+/* Bulleted lists */
+ul.points {
+  margin: 0;
+  padding-left: 40px;
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+ul.points li { margin-bottom: 20px; }
+
+/* Pull quote — sits on the slide background */
+.quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  max-width: 1560px;
+}
+.cite {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-top: 48px;
+}
+
+/* Key / value spec rows */
+.spec {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  column-gap: 56px;
+}
+.spec .k {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  padding: 26px 0;
+  border-top: 1px solid #C1BAAF;
+}
+.spec .v {
+  font-size: 32px;
+  line-height: 1.35;
+  padding: 22px 0;
+  border-top: 1px solid #C1BAAF;
+}
+
+/* Cards */
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--sand);
+  border-radius: 24px;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card .tag {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--brand-dark);
+}
+.card .body { font-size: 28px; line-height: 1.4; }
+.card.missing { background: var(--paper); border: 2px dashed var(--rust); }
+.card.missing .tag { color: var(--rust); }
+
+/* Screenshots */
+.shot {
+  width: 1664px;
+  height: 660px;
+  object-fit: contain;
+  background: var(--paper-deep);
+  border-radius: 12px;
+}
+
+/* Tables */
+table.grid {
+  width: 1664px;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  color: var(--text-primary);
+}
+
+/* Statement accents */
+.accent { color: var(--text-accent); }
+.warn { color: var(--rust); }
+
+/* Arrive motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
