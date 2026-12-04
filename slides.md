@@ -1,14 +1,14 @@
 ---
 transition: none
 theme: default
-title: LLM SATs FTW
+title: Agents as Analysts
 description: Augmenting Analyst Decision Making with AI driven Structured Analytic Techniques
 author: Scott J Roberts
 lang: en
 layout: intro
 ---
 
-# LLM SATs FTW
+# Agents as Analysts
 
 <!-- TODO(#7): Event line below says "SANS Emerging Threat Summit 2025" — update for the next venue (or make it a placeholder). -->
 <!-- TODO(#5): Talk content is from May 2025. Refresh the AI material for 2026 (reasoning models, agents/tool use, MCP, multi-agent critique). -->
