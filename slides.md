@@ -2,25 +2,29 @@
 transition: none
 theme: default
 title: Agents as Analysts
-description: Augmenting Analyst Decision Making with AI driven Structured Analytic Techniques
+description: What changes when you rebuild 2025's structured analytic technique experiments in 2026
 author: Scott J Roberts
 lang: en
 layout: intro
 ---
 
+<!-- Mirrors the Claude Slides deck in claude-deck/ (the source of truth). -->
+<!-- TODO(#10): Repo cleanup — `typescript` (14MB terminal recording) and `.DS_Store` are untracked but still in git history — scrub with a history rewrite + force-push if needed (repo is public); decide on unused images (onedoes_sats.jpg, starburst_1.png, ach_1.png, ach_3.png, kac_1.png, kac_2.png); replace boilerplate README; fill or delete empty LICENSE.MD / CONTRIBUTING.md; pick Netlify OR Vercel; upgrade Slidev 51. -->
+
+<div class="text-sm tracking-widest opacity-70">APART RESEARCH HACKATHON · DECEMBER 4, 2026</div>
+
 # Agents as Analysts
 
-<!-- TODO(#5): Talk content is from May 2025. Framing is now a rerun of the 2025 experiments with updated code on Claude Opus 5.5; refresh the rest of the AI material to match. -->
-<!-- TODO(#10): Repo cleanup — `typescript` (14MB terminal recording) and `.DS_Store` are untracked but still in git history — scrub with a history rewrite + force-push if needed (repo is public); decide on unused images/onedoes_sats.jpg; replace boilerplate README; fill or delete empty LICENSE.MD / CONTRIBUTING.md; pick Netlify OR Vercel; upgrade Slidev 51. -->
-<!-- TODO(misc): Most slides have no speaker notes — add them. -->
-
-Rerunning 2025's Structured Analytic Technique experiments with updated code and Claude Opus 5.5
+What changes when you rebuild 2025's structured analytic technique experiments in 2026
 
 <div class="absolute bottom-10">
-  <span class="font-600">
-    Scott J Roberts - Apart Research Hackathon, December 4, 2026
-  </span>
+  <div class="font-600">Scott J Roberts</div>
+  <div class="opacity-70">Principal Security Researcher at Ent</div>
 </div>
+
+<!--
+First given at the SANS Emerging Threat Summit 2025, with hand-written Streamlit apps on GPT-4. This time I rebuilt the same three tools as Claude Artifacts on Opus 5.5, standing in for a full agentic harness, and ran the same experiments again.
+-->
 
 ---
 layout: image-right
@@ -29,376 +33,410 @@ image: images/avatar.jpg
 
 # Scott J Roberts
 
+- **Research:** Principal Security Researcher, [Ent](https://ent.ai)
+- **Teaching:** Instructor of Cyber Security, [Utah State University](https://www.usu.edu)
+- **Writing:** Co-author of _Intelligence-Driven Incident Response_ with Rebekah Brown
+- **Formerly:** SANS FOR578 instructor
 
-- Principal Security Researcher<br>@ [Ent](https://ent.ai)
-- Instructor of Cyber Security<br>@ [Utah State University](https://www.usu.edu)
-- Author of Intelligence Driven Incident Response with Rebekah Brown
-- _Former_ SANS 578 Instructor
+<!--
+Principal Security Researcher at Ent, and teaching cyber security at Utah State University.
+-->
 
 ---
 layout: section
 ---
 
-# Threat, Problems, & Solutions
+# Threat, problems, and solutions
 
 ---
-level: 2
 layout: fact
 ---
 
-# Threat:<br>Cognitive Bias
+# Cognitive bias
 
-## A systematic deviation from the truth based on **System 1** thinking.
+A systematic deviation from the truth, driven by fast, intuitive **System 1** thinking.
+
+<!--
+The adversary isn't only outside the network. Our own fast thinking leads analysts to confident, wrong conclusions.
+-->
 
 ---
-level: 2
 layout: quote
 ---
 
 # "Structured analysis is a mechanism by which internal thought processes are externalized in a systemic and transparent manner so that they can be shared, built on, and easily critiqued by others."
 
-~ Structured Analytic Techniques for Intelligence Analysis by Heuer & Pherson
+— Heuer & Pherson, _Structured Analytic Techniques for Intelligence Analysis_
+
+<!--
+SATs are the countermeasure to cognitive bias: they get thinking out of one head and onto paper where others can challenge it.
+-->
 
 ---
 
-# The Problem
+# SATs are hard to put into practice.
 
-# SATs are hard to learn, hard to use, hard to teach, work best in teams, and take too long to execute effectively.
+1. Hard to learn
+2. Hard to use
+3. Hard to teach
+4. Best in teams
+5. Slow to run
 
+<!--
+SATs are hard to learn, hard to use, hard to teach, work best in teams, and take too long to execute effectively. Under incident pressure they're the first thing dropped.
+-->
 
 ---
-level: 2
 layout: fact
 ---
 
-# Analysts + SATs + LLMs == Profit??
+# Analysts + SATs + LLMs = profit?
+
+<!--
+Can an LLM take on the tedious parts of a SAT so analysts actually use them?
+-->
 
 ---
 layout: section
 ---
 
-# Experiments
+# Experiments, then and now
 
-<!-- TODO(#6): Add a methodology slide after this section header: model + version, prompt structure per SAT, what the human reviewed, how output quality was judged. -->
-<!-- TODO(#5): Add a "2025 run vs. 2026 rerun" slide: GPT-4/GPT-4o vs. Claude Opus 5.5, what changed in the code, same inputs. -->
-
+Each SAT twice: the 2025 Streamlit app on GPT-4, then the same tool rebuilt as a Claude Artifact on Opus 5.5.
 
 ---
 
-# SAT: Starbursting
+# Same experiments, modern stack
 
-## "**Starbursting** is a brainstorming technique that focuses on generating questions rather than eliciting ideas or answers. It uses the six questions commonly asked by journalists: Who? What? How? When? Where? and Why?"
+| | 2025 | 2026 |
+|---|---|---|
+| Model | OpenAI GPT-4, temperature 0 | Claude Opus 5.5 |
+| Build | Hand-written Streamlit app per technique | Claude Artifact per technique, built with Claude: a stand-in for an agentic harness |
+| Prompting | Zero-shot, one-line prompts; ACH in three stages | Multi-pass: KAC finds then rates against the whole report; ACH in four stages |
+| Review | Read the JSON or CSV | Edit in the page: cut or add questions, re-score cells, override ratings; export |
+| Inputs | Hospital ransomware (Starbursting); XZ backdoor attribution (ACH); Strider's DPRK IT-worker report (KAC) | The same three test cases |
 
-### ~ Structured Analytic Techniques for Intelligence Analysis by Heuer & Pherson
-
-<!-- TODO(#4): Definition promises six questions (incl. How) — the demo output only has five. -->
-
-<!-- A Brainstorming technique -->
-
----
-title: Starbursting
----
-
-# Starbursting
-
-<!-- TODO(#4): Generated questions are templated ("<W-word> … ransomware attack on the hospital?") and add little. Show a better prompt's output side by side, or call this out as the weakest result. -->
-<!-- TODO(#6): Name the model and show the prompt used. -->
-
-- Built a Streamlit app to run the Starbursting SAT
-- Zero shot based on the SAT
-    - Given a scenario, generate questions for who, what, when, where, why, and how
-- Output a JSON file with the results for human review
-- **Test Case:** A ransomware attack on a hospital
+<!--
+Two things changed at once, the model and the way the tool was built, so the comparison is of approaches, not models alone.
+-->
 
 ---
-title: Starbursting Screenshot 1
-layout: image
-image: images/starburst_1.png
+layout: quote
 ---
 
----
-title: Starbursting Screenshot 2
-layout: image
-image: images/starburst_2.png
----
- 
----
-title: Starbursting JSON
-level: 2
----
+# "Starbursting is a brainstorming technique that focuses on generating questions rather than eliciting ideas or answers. It uses the six questions commonly asked by journalists: Who? What? How? When? Where? and Why?"
 
-<!-- TODO(#4): JSON has no "answer_how" key — regenerate with all six questions. -->
+— Heuer & Pherson, _Structured Analytic Techniques for Intelligence Analysis_
 
-```json
-{
-  "topic": "A ransomware attack on a hospital",
-  "answer_who": [
-    "Who carried out the ransomware attack on the hospital?",
-    "Who was affected by the ransomware attack on the hospital?",
-    "Who responded to the ransomware attack on the hospital?"
-  ],
-  "answer_what": [
-    "What was the impact of the ransomware attack on the hospital?",
-    "What measures were taken to mitigate the ransomware attack on the hospital?",
-    "What was the ransom demand in the ransomware attack on the hospital?"
-  ],
-  "answer_when": [
-    "When did the ransomware attack on the hospital occur?",
-    "When was the ransomware attack on the hospital discovered?",
-    "When was the ransomware attack on the hospital resolved?"
-  ],
-  "answer_where": [
-    "Where did the ransomware attack on the hospital originate from?",
-    "Where were the hospital's systems affected by the ransomware attack?",
-    "Where was the response to the ransomware attack coordinated from?"
-  ],
-  "answer_why": [
-    "Why was the hospital targeted in the ransomware attack?",
-    "Why was the ransomware attack on the hospital successful?",
-    "Why did the ransomware attack on the hospital cause the damage it did?"
-  ]
-}
-```
-
----
-level: 2
----
-# Starbursting Visual Output
-
-<!-- TODO(#4): Mindmap has no "How" branch — add it once the JSON is regenerated. -->
-
-```mermaid {theme: 'neutral', scale: 0.8}
----
-config:
-  theme: neo
----
-mindmap
-  root((A ransomware attack on a hospital))
-    Who
-      Who carried out the ransomware attack on the hospital?
-      Who was affected by the ransomware attack on the hospital?
-      Who responded to the ransomware attack on the hospital?
-    What
-      What was the impact of the ransomware attack on the hospital?
-      What measures were taken to mitigate the ransomware attack on the hospital?
-      What was the ransom demand in the ransomware attack on the hospital?
-    When
-      When did the ransomware attack on the hospital occur?
-      When was the ransomware attack on the hospital discovered?
-      When was the ransomware attack on the hospital resolved?
-    Where
-      Where did the ransomware attack on the hospital originate from?
-      Where were the hospital's systems affected by the ransomware attack?
-      Where was the response to the ransomware attack coordinated from?
-    Why
-      Why was the hospital targeted in the ransomware attack?
-      Why was the ransomware attack on the hospital successful?
-      Why did the ransomware attack on the hospital cause the damage it did?
-```
+<!--
+SAT 01, a brainstorming technique. Note the six questions; it matters later.
+-->
 
 ---
 
-# SAT: Analysis of Competing Hypotheses (ACH)
+# Starbursting: what came back (2025)
 
-## "**Analysis of Competing Hypotheses (ACH)** is an analytic process that identifies a complete set of alternative hypotheses, systematically evaluates data that are consistent or inconsistent with each hypothesis, and proceeds by rejecting hypotheses rather than trying to confirm what appears to be the most likely hypotheses."
+| Branch | Example question |
+|---|---|
+| Who | Who carried out the ransomware attack on the hospital? |
+| What | What was the ransom demand in the ransomware attack on the hospital? |
+| When | When was the ransomware attack on the hospital discovered? |
+| Where | Where did the ransomware attack on the hospital originate from? |
+| Why | Why was the hospital targeted in the ransomware attack? |
+| **How** | <span class="text-red-600">Never asked for. The prompt listed only who, what, when, where and why.</span> |
 
-### ~ Structured Analytic Techniques for Intelligence Analysis by Heuer & Pherson
-
-<!-- A Hypothesis Generation and Testing technique -->
-
----
-title: ACH
----
-
-# Analysis of Competing Hypotheses
-
-<!-- TODO(#5): Re-run with grounded evidence (retrieval or analyst-supplied evidence) instead of model-generated evidence. -->
-<!-- TODO(#6): Name the model and show the prompts for each of the three stages. -->
-
-- Built a Streamlit app to run the ACH SAT
-- Multi stage process based on the SAT
-    - Accepts a complex question
-    - First API Call: Generate a list of hypotheses
-    - Second Set of API Calls: Generate a list of evidence
-    - Third Set of API Calls: Score every piece of evidence against every hypothesis
-- Output a CSV file with the results for human review
-- **Test Case:** Who was behind the XZ backdoor?
-
----
-title: ACH Screenshot 1
-layout: image
-image: images/ach_1.png
-level: 2
----
-
----
-title: ACH Screenshot 2
-layout: image
-image: images/ach_2.png
-level: 2
----
-
----
-title: ACH Screenshot 3
-layout: image
-image: images/ach_3.png
-level: 2
----
-
----
-title: ACH Output
-level: 2
----
-
-<!-- TODO(#2): The evidence in this matrix (ach.csv) is hallucinated — "for sale on dark web marketplaces", "used in financial fraud", "process hollowing" are all false for XZ (multi-year maintainer-takeover of liblzma). Hypotheses also miss the obvious one: a patient long-con operator who became a maintainer. Call this out explicitly and turn it into the "ungrounded ACH produces confident fiction" lesson. -->
-
-![ACH Matrix](./images/ach_matrix.png)
+<!--
+Three questions per branch, one shown each. Every question is a template: W-word plus "the ransomware attack on the hospital". Useful as a checklist, but it adds little a junior analyst wouldn't write in two minutes. And there is no How branch, because the 2025 prompt never asked for one.
+-->
 
 ---
 
-# SAT: Key Assumptions Check
+<img src="./images/starburst_2026.png" alt="Starbursting Artifact: four questions under each of Who, What, When, Where, Why and How for a ransomware attack on a hospital" class="h-full mx-auto object-contain" />
 
-## "The **Key Assumptions Check** is a systematic effort to make explicit and question the assumptions (the mental model) that guide an analyst's interpretation of evidence and reasoning about any particular problem."
-
-### ~ Structured Analytic Techniques for Intelligence Analysis by Heuer & Pherson
-
-<!-- An Assessment of Cause and Effect Technique-->
-
----
-layout: image-right
-image: images/strider.png
----
-# Key Assumptions Check
-
-<!-- TODO(#6): "Zero-shot classification of the text" is vague — say what was classified, with which model and prompt. -->
-
-- Built a Streamlit app to run the Key Assumptions Check SAT
-    - Accepts a PDF file, extracts text
-    - Zero-shot classification of the text
-    - Generates a list of key assumptions
-- **Test Case:** [Strider Technologies - Inside the Shadow Network](https://content.striderintel.com/wp-content/uploads/2025/05/Strider-Inside-Shadow-Network-Report.pdf)
-    - The report is about North Korean IT workers and their involvement in cybercrime
-
----
-title: Key Assumptions Check Screenshot 1
-layout: image
-image: images/kac_1.png
----
-
----
-title: Key Assumptions Check Screenshot 2
-layout: image
-image: images/kac_2.png
----
+<!--
+2026 rebuild: six branches, four questions each. All six branches come back, How included. Each question can be cut, and each branch takes your own. Check before presenting: the app labels this view "Sample questions shown for the default topic." If these are the built-in sample rather than a fresh Opus 5.5 run, generate once and re-screenshot.
+-->
 
 ---
 
-# Key Assumptions Check
+# All six branches, and real questions
 
-<!-- TODO(#3): These are the report's claims/findings reworded as "The document assumes…", not underlying assumptions (e.g. "attribution indicators are reliable", "front companies are knowingly complicit"). Call out the claim-vs-assumption confusion as a teaching moment. -->
+| Branch | 2025 · GPT-4 | 2026 · Opus 5.5 |
+|---|---|---|
+| Who | Who carried out the ransomware attack on the hospital? | Who has authority to decide on paying or refusing the ransom? |
+| What | What was the ransom demand in the ransomware attack on the hospital? | What data was exfiltrated before encryption? |
+| When | When was the ransomware attack on the hospital discovered? | When were backups last verified as restorable? |
+| Where | Where did the ransomware attack on the hospital originate from? | Where are patients being diverted while systems are down? |
+| Why | Why was the hospital targeted in the ransomware attack? | Why was this hospital chosen: opportunity or deliberate targeting? |
+| How | <span class="text-red-600">Not in the prompt</span> | How is patient safety being maintained during the outage? |
 
-- The document assumes that IT workers are involved in the manipulation of cryptocurrency markets, including the use of malware to mine cryptocurrencies.
-- The document assumes that North Korean IT workers are dispatched abroad to countries like the PRC, Russia, Southeast Asia, Africa, and the Middle East.
-- The document assumes that North Korean IT workers are involved in cybercrime activities such as hacking, ransomware deployment, and intellectual property theft.
-- The document assumes that North Korean IT workers are using false identities and front companies to infiltrate Western businesses.
-- The document assumes that PRC-based entities are involved in shipping equipment for DPRK remote workers.
-- The document assumes that PRC-based front companies are facilitating the global operations of fraudulent North Korean IT workers.
-
-[...]
-
----
-level: 2
-layout: fact
----
-
-# Results & Limitations
-
-## Well it depends...
-
-<!-- TODO(#1): This is the slide the talk builds to and it's empty. Add a per-SAT scorecard comparing the 2025 run (GPT-4o: what broke) with the 2026 Opus 5.5 rerun (what changed). -->
-<!-- TODO(#2/#3/#4): Pull the ACH hallucinations, KAC claim/assumption confusion, and shallow Starbursting questions into the limitations here. -->
+<!--
+2025 questions were templates: a W-word plus "the ransomware attack on the hospital". 2026 questions are ones a responder would actually need answered: backups, patient diversion, who decides on paying. The missing How in 2025 was a prompt bug, not the model: the prompt listed only five of the six questions.
+-->
 
 ---
-layout: section
+layout: quote
 ---
-# Conclusion
+
+# "ACH is an analytic process that identifies a complete set of alternative hypotheses, systematically evaluates data that are consistent or inconsistent with each hypothesis, and proceeds by rejecting hypotheses rather than trying to confirm what appears to be the most likely hypotheses."
+
+— Heuer & Pherson, _Structured Analytic Techniques for Intelligence Analysis_
+
+<!--
+SAT 02: Analysis of Competing Hypotheses, a hypothesis generation and testing technique.
+-->
 
 ---
-layout: two-cols-header
-level: 2
+layout: two-cols
 ---
-# Jevons Paradox
 
-<!-- TODO(#8): Cite Jevons, *The Coal Question* (1865) instead of PhilosophyTerms.com (the quote is their wording, so it needs rephrasing). -->
-<!-- TODO(#9): Tie this to the thesis — does cheaper analysis mean analysts run more SATs, not fewer? Currently feels like an abrupt pivot. -->
+# The finished matrix (2025)
 
-::left::
-
-## "The Jevons Paradox is when making something work better actually leads to using more of it, not less."
-
-### ~_PhilosophyTerms.com: Jevons Paradox_
+![ACH matrix scoring 20 pieces of evidence against five XZ backdoor attribution hypotheses](./images/ach_matrix.png)
 
 ::right::
 
+<div class="pl-8 pt-16">
+
+| Hypothesis | Total score |
+|---|--:|
+| State-sponsored | 24 |
+| Corporate espionage | 17 |
+| Criminal group | 15 |
+| Hacktivist | −16 |
+| Lone wolf | −29 |
+
+</div>
+
+<!--
+Looks rigorous: 20 pieces of evidence, five hypotheses, a clear leader. The next slide shows why it can't be trusted.
+-->
+
+---
+
+# The evidence was invented.
+
+| What the model "found" | What actually happened |
+|---|---|
+| "Found for sale on dark web marketplaces" | No public reporting of any sale |
+| "Found in multiple instances of financial fraud" | Caught in pre-release Linux distributions in March 2024, before wide deployment |
+| "Uses process hollowing and code injection" | Hid in liblzma and hooked sshd's RSA key check |
+| _Not among the hypotheses_ | A patient persona, "Jia Tan", spent years earning maintainer trust |
+
+**Lesson:** ungrounded ACH produces confident fiction. Give it real evidence, or don't trust the matrix.
+
+<!--
+CVE-2024-3094, discovered by Andres Freund. Double-check the "reality" column wording before presenting. The real answer, a long-con maintainer takeover, never appeared as a hypothesis, so no amount of scoring could find it.
+-->
+
+---
+
+<img src="./images/ach_2026_header.png" alt="ACH Artifact header: Test every hypothesis against the evidence" class="w-full rounded" />
+
+"What is the attribution for the XZ backdoor?" Four hypotheses, four pieces of evidence for and against each, no known facts supplied.
+
+| | Hypothesis (2026 rebuild) | Net score |
+|---|---|--:|
+| H1 | Russian state service (SVR/APT29) ran the "Jia Tan" persona | −17 |
+| H3 | Another state (North Korea, Israel, Five Eyes) using false flags | −19 |
+| H4 | Non-state: exploit broker or skilled independent group | −29 |
+| H2 | Chinese state-sponsored group, taking the UTC+8 stamps at face value | −52 |
+
+<!--
+Recreated from the run so it is readable; the header is the real Artifact. All four hypotheses assume the multi-year "Jia Tan" persona operation, which is what actually happened, and which never appeared in 2025. Every score is negative, yet the app still says H1 "has the most net support (−17)".
+-->
+
+---
+
+# The matrix argues both sides of the same fact
+
+<div class="text-sm">
+
+| Evidence (6 of 32 rows) | Generated | H1 Russia | H2 China | H3 Other state | H4 Non-state |
+|---|---|:-:|:-:|:-:|:-:|
+| Several Jia Tan commits carry UTC+2/UTC+3 offsets that shift with European daylight saving time, which China's fixed UTC+8 lacks | for H1 | +4 | −5 | +1 | −1 |
+| Commits cluster in Eastern European/Moscow working hours and pause on Orthodox or Russian holidays | for H1 | +4 | −4 | −2 | −2 |
+| Infrastructure or code tied to the Jia Tan, Jigar Kumar or Dennis Ens personas overlaps with tooling attributed to APT29 | for H1 | +5 | −5 | −4 | −4 |
+| Evidence emerges of the access being advertised or sold on exploit markets | against H1 | −4 | −4 | −3 | +5 |
+| Commit timestamps, email headers and IRC activity stay in UTC+8 across the whole timeline, with no slips into other time zones | for H2 | −3 | +4 | −2 | −1 |
+| Activity pauses on Chinese public holidays such as Lunar New Year, Qingming and Golden Week | for H2 | −3 | +4 | −3 | −1 |
+| **Net, all 32 rows** | | **−17** | **−52** | **−19** | **−29** |
+
+</div>
+
+<!--
+Rows transcribed from the run's matrix and shortened. Rows 1–2 and rows 5–6 can't both be true: either the commits slipped out of UTC+8 or they didn't. ACH should test hypotheses against what was observed; here the model writes the observation it needs for each hypothesis, then scores it. Rows 3–4 are "would" statements: things to look for, not things found. Confirm the 32-row total from your screenshot or CSV.
+-->
+
+---
+
+# Closer to the real case. Still no ground truth.
+
+| | 2025 · Streamlit + GPT-4 | 2026 · Claude Artifact + Opus 5.5 |
+|---|---|---|
+| Hypotheses | Generic actor types; the persona takeover never appears | All four built around the "Jia Tan" persona operation |
+| Evidence | Invented facts: dark-web sale, financial fraud, process hollowing | Some tracks the public record (DST-shifting UTC+2/+3 commits, the sock-puppet personas); some is "would"; some rows contradict each other |
+| Result | Confident winner: state-sponsored, +24 | Every hypothesis net negative, −17 to −52 |
+| Risk | Confident fiction | Hedged, but ungrounded: the known-facts box was empty |
+
+<!--
+The "would" items are really collection requirements: what to go and look for. That is useful, but it is not evidence, and scoring it as evidence makes the matrix look more informed than it is. Verify the timezone and holiday claims against the 2024 public timestamp analyses before presenting.
+-->
+
+---
+layout: quote
+---
+
+# "The Key Assumptions Check is a systematic effort to make explicit and question the assumptions (the mental model) that guide an analyst's interpretation of evidence and reasoning about any particular problem."
+
+— Heuer & Pherson, _Structured Analytic Techniques for Intelligence Analysis_
+
+<!--
+SAT 03: Key Assumptions Check, an assessment of cause and effect technique.
+-->
+
+---
+layout: two-cols
+---
+
+<img src="./images/kac_2025_output.png" alt="2025 Streamlit app output: Extracted 27 unique key assumptions, each starting The document assumes that" class="h-110 object-contain" />
+
+::right::
+
+# Three chunks, 27 "assumptions"
+
+Test case: [Strider Technologies, _Inside the Shadow Network_](https://content.striderintel.com/wp-content/uploads/2025/05/Strider-Inside-Shadow-Network-Report.pdf), on North Korean IT workers.
+
+Every item starts "The document assumes that…"
+
+---
+
+# It returned claims, not assumptions.
+
+- "The document assumes that North Korean IT workers are using false identities and front companies to infiltrate Western businesses."
+- "The document assumes that PRC-based entities are involved in shipping equipment for DPRK remote workers."
+
+These are the report's findings, reworded.
+
+<!--
+Every item started with "The document assumes…" but was really a claim the report makes. A real KAC surfaces the unstated beliefs underneath those claims.
+-->
+
+---
+
+<img src="./images/kac_2026.png" alt="Key Assumptions Check Artifact: 20 assumptions found in the Strider report: 0 solid, 7 with caveats, 13 unsupported" class="w-full rounded" />
+
+### Twenty assumptions in the Strider report. Not one rated solid.
+
+<!--
+2026 rebuild: two chunks, 20 assumptions. 18,798 characters: 0 solid, 7 with caveats, 13 unsupported. Each card below the tally has the assumption, a quote from the report, why it got its rating, and what changes if it is wrong.
+-->
+
+---
+layout: two-cols
+---
+
+# This time, actual assumptions.
+
+**2025 · GPT-4**
+
+"The document assumes that North Korean IT workers are using false identities and front companies to infiltrate Western businesses."
+
+_A finding from the report, reworded._
+
+::right::
+
+<div class="pt-20 pl-8">
+
+**2026 · Opus 5.5 · Unsupported**
+
+"Organizational or personal links to sanctioned Liaoning China Trade make the 35 linked organizations affiliated with it and a meaningful indicator that they may be supporting Department 53."
+
+"Strider's proprietary data and link analysis (Checkpoint) are accurate and complete enough that large-scale open-source collection reliably identifies genuine DPRK facilitation networks."
+
+</div>
+
+<!--
+These are the beliefs underneath the report's claims, each with a quote, a reason, and a consequence. If the first is wrong, the report's central finding shrinks from a 35-entity network to the one company OFAC had already sanctioned, and the sanctions-exposure warning is overstated. The model also notes OFAC's blocking rule covers 50%+ ownership, not mere links.
+-->
+
+---
+
+# 2025 vs. 2026
+
+| Technique | 2025 · GPT-4: what broke | 2026 · Opus 5.5 Artifact: what changed |
+|---|---|---|
+| Starbursting | Template questions; "How" left out of the prompt | All six branches; specific, decision-relevant questions |
+| ACH | Invented evidence; missed the real hypothesis | Found the real persona story; every hypothesis net negative; evidence part real, part "would" |
+| Key Assumptions Check | Returned claims, not assumptions | Real assumptions, each quoted, rated and costed: 20 found, 13 unsupported |
+
+2025: fast scaffolding, weak judgment. 2026: real analytic help, but grounding and the final call still belong to the analyst.
+
+<!--
+The biggest gain is in KAC, the most judgment-heavy of the three. ACH now frames the right story but can't pick an answer, which may be honest: XZ attribution is still open. With no facts supplied, much of its evidence is hypothetical.
+-->
+
+---
+layout: section
+---
+
+# Conclusion
+
+---
+
+# Jevons paradox
+
+> "It is wholly a confusion of ideas to suppose that the economical use of fuel is equivalent to a diminished consumption. The very contrary is the truth."
+>
+> — William Stanley Jevons, _The Coal Question_ (1865)
+
 ```mermaid {theme: 'neutral', scale: 0.8}
----
-id: 38a3f8d5-4955-4258-9702-0cb303ee4a18
----
-flowchart TD
-    A[Technological Advancement] --> B[Increased Efficiency]
-    B --> C[Cost or Price Reduction]
-    C --> D[Increased Consumption]
-    D --> E[Economic Growth]
-    E --> F[Further Demand for Resources]
-    F --> B
+flowchart LR
+    A[Technological advancement] --> B[Increased efficiency]
+    B --> C[Lower cost or price]
+    C --> D[More consumption]
+    D --> E[Further demand]
+    E --> B
 ```
 
-<!-- Source: https://philosophyterms.com/jevons-paradox/ -->
+<!--
+Tie it back: if LLMs make SATs cheap, analysts should run more of them, not fewer.
+-->
 
 ---
-level: 2
 layout: fact
 ---
 
 # AI → IA
-## Artificial Intelligence to Intelligence Augmentation
 
-
----
-
-# Takeaways
-
-<!-- TODO(#6): "Experimentation is always better than theory" needs the methodology/results slides to back it up. -->
-
-- LLMs are not a replacement for Analysts
-- Let computers do computer things, let humans do human things, and figure out how they work together
-- Experimentation is always better than theory
-- An AI system doesn't have to be better than a human, just better than the best available human (~ Ethan Mollick)
+From artificial intelligence to intelligence augmentation
 
 ---
-title: Vibe Check
-layout: image
-image: https://i.kym-cdn.com/entries/icons/original/000/053/522/vibe_vibe.jpg
----
 
-<!-- TODO(#10): Hotlinked meme image (knowyourmeme) needs internet at the venue — not copied locally for copyright reasons; swap for an image you own if offline matters. -->
+# Five things to remember
+
+1. LLMs are not a replacement for analysts.
+2. Let computers do computer things, let humans do human things, and figure out how they work together.
+3. Experimentation beats theory.
+4. An AI system doesn't have to be better than a human, just better than the best available human. — Ethan Mollick
+5. **Better models fixed structure and judgment, not grounding.**
 
 ---
 layout: image-right
 image: images/avatar.jpg
 ---
 
-# Contact
+# Let's keep talking
 
-<!-- TODO(#7): Confirm ent.ai is the public site to list. -->
-
-- [sroberts.io](https://sroberts.io)
-- [ent.ai](https://ent.ai) & [usu.edu](https://www.usu.edu)
-- [linkedin.com/in/scottroberts](https://www.linkedin.com/in/scottroberts/)
-- [github.com/sroberts/talk-llm-sats-ftw-code](https://github.com/sroberts/talk-llm-sats-ftw-code)
+- **Web:** [sroberts.io](https://sroberts.io)
+- **Work:** [ent.ai](https://ent.ai) · [usu.edu](https://www.usu.edu)
+- **LinkedIn:** [linkedin.com/in/scottroberts](https://www.linkedin.com/in/scottroberts/)
+- **Code:** [github.com/sroberts/talk-llm-sats-ftw-code](https://github.com/sroberts/talk-llm-sats-ftw-code)
 
 ---
 layout: end
 ---
 
-# Thank You!!!
+# Thank you
+
+Questions?
