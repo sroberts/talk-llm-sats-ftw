@@ -5,7 +5,8 @@
   "scripts": {
     "build": "slidev build",
     "dev": "slidev --open",
-    "export": "slidev export"
+    "export": "slidev export",
+    "lint": "node scripts/lint-decks.mjs"
   },
   "dependencies": {
     "@slidev/cli": "^51.6.0",
