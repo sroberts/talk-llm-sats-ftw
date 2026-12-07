@@ -15,10 +15,10 @@ importers:
         specifier: ^0.25.1
         version: 0.25.1
       '@slidev/theme-default':
-        specifier: latest
+        specifier: ^0.25.0
         version: 0.25.0
       '@slidev/theme-seriph':
-        specifier: latest
+        specifier: ^0.25.0
         version: 0.25.0
       prettier:
         specifier: ^3.5.3

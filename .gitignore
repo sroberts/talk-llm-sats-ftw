@@ -1,2 +1,5 @@
 node_modules
 images/.DS_Store
+.DS_Store
+typescript
+dist
